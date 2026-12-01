@@ -115,7 +115,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Test_CadastrarEndosso" sap:VirtualizedContainerService.HintSize="1291,5481" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Test_CadastrarEndosso" sap:VirtualizedContainerService.HintSize="1252,5599" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="textoPdf" />
       <Variable x:TypeArguments="x:Boolean" Name="kitOk" />
@@ -129,11 +129,7 @@
       <Variable x:TypeArguments="x:String" Name="nomeSegEnd" />
       <Variable x:TypeArguments="x:String" Name="isEnd" />
       <Variable x:TypeArguments="x:String" Name="terminoEnd" />
-      <Variable x:TypeArguments="x:String" Name="docAlvo">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;6904450&quot;" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:String" Default="[&quot;6904450&quot;]" Name="docAlvo" />
       <Variable x:TypeArguments="x:String" Name="subTipoQuiver" />
       <Variable x:TypeArguments="x:String" Name="tipoDocQuiver" />
       <Variable x:TypeArguments="x:String" Name="premio" />
@@ -202,21 +198,21 @@
         <InArgument x:TypeArguments="sd:DataTable">[If(String.IsNullOrWhiteSpace(docAlvo), dtEndossos, If(dtEndossos.AsEnumerable().Any(Function(r) r("DocumentNumberEndosso").ToString.Trim = docAlvo), dtEndossos.AsEnumerable().Where(Function(r) r("DocumentNumberEndosso").ToString.Trim = docAlvo).CopyToDataTable(), dtEndossos.Clone()))]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtEndossos]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="524,4994" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtEndossos]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="524,5112" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Corpo" sap:VirtualizedContainerService.HintSize="522,4821" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Corpo" sap:VirtualizedContainerService.HintSize="522,4939" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="488,4761" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="488,4879" sap2010:WorkflowViewState.IdRef="TryCatch_2">
               <TryCatch.Try>
-                <Sequence DisplayName="Tentar" sap:VirtualizedContainerService.HintSize="486,4384" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence DisplayName="Tentar" sap:VirtualizedContainerService.HintSize="486,4502" sap2010:WorkflowViewState.IdRef="Sequence_4">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -397,7 +393,7 @@
                       <OutArgument x:TypeArguments="x:String">[caminhoPdf]</OutArgument>
                     </Assign.To>
                     <Assign.Value>
-                      <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf")]</InArgument>
+                      <InArgument x:TypeArguments="x:String">[If(System.IO.File.Exists(System.IO.Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf")), System.IO.Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf"), If(System.IO.Directory.Exists(System.IO.Path.GetDirectoryName(pastaPdfs)), System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(pastaPdfs), docEnd &amp; "_*.pdf", System.IO.SearchOption.AllDirectories).FirstOrDefault(), System.IO.Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf")))]</InArgument>
                     </Assign.Value>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -468,7 +464,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </Assign>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Teste | Doc=&quot; &amp; docEnd &amp; &quot; | Tipo=&quot; &amp; tipoDocQuiver &amp; &quot; | Sub=&quot; &amp; subTipoQuiver &amp; &quot; | Segurado=[&quot; &amp; nomeSegEnd &amp; &quot;] | Objeto=[&quot; &amp; objetoEnd &amp; &quot;] | Premio=&quot; &amp; premio &amp; &quot; | Parc=&quot; &amp; qtdParcEnd &amp; &quot; | Venc=&quot; &amp; vencParcEnd &amp; &quot; | Com=&quot; &amp; comissaoEnd &amp; &quot; | IS=&quot; &amp; isEnd &amp; &quot; | Termino=&quot; &amp; terminoEnd]" />
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Teste | Doc=&quot; &amp; docEnd &amp; &quot; | Tipo=&quot; &amp; tipoDocQuiver &amp; &quot; | Sub=&quot; &amp; subTipoQuiver &amp; &quot; | Segurado=[&quot; &amp; nomeSegEnd &amp; &quot;] | Objeto=[&quot; &amp; objetoEnd &amp; &quot;] | Premio=&quot; &amp; premio &amp; &quot; | Parc=&quot; &amp; qtdParcEnd &amp; &quot; | Venc=&quot; &amp; vencParcEnd &amp; &quot; | Com=&quot; &amp; comissaoEnd &amp; &quot; | IS=&quot; &amp; isEnd &amp; &quot; | Termino=&quot; &amp; terminoEnd &amp; &quot; | PDF=[&quot; &amp; caminhoPdf &amp; &quot;] existe=&quot; &amp; System.IO.File.Exists(caminhoPdf).ToString]" />
                   <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CadastrarEndosso - Invoke Workflow File (Libraries\Lib_Quiver_Garantia\CadastrarEndosso.xaml)" sap:VirtualizedContainerService.HintSize="452,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Libraries\Lib_Quiver_Garantia\CadastrarEndosso.xaml">
                     <ui:InvokeWorkflowFile.Arguments>
                       <InArgument x:TypeArguments="x:String" x:Key="in_VencPrimeiraParcela">[vencParcEnd]</InArgument>
@@ -498,10 +494,10 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:InvokeWorkflowFile>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Endosso &quot; &amp; docEnd &amp; &quot; | Success=&quot; &amp; success.ToString &amp; &quot; | &quot; &amp; errorMessage]">
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Endosso &quot; &amp; docEnd &amp; &quot; | Success=&quot; &amp; success.ToString &amp; &quot; | &quot; &amp; errorMessage]">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>

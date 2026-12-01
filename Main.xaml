@@ -135,7 +135,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1331,20595" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1252,20831" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="objetoEnd" />
       <Variable x:TypeArguments="x:String" Name="vencParcEnd" />
@@ -273,21 +273,21 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:GetRobotAsset>
-    <Assign sap:VirtualizedContainerService.HintSize="668,57" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign sap:VirtualizedContainerService.HintSize="668,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="s:DateTime">[dataInicio]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="s:DateTime">[New DateTime(DateTime.Now.Year, DateTime.Now.Month, 1)]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime">[If(DateTime.Today.AddDays(-7) &lt; New DateTime(2026, 12, 1), New DateTime(2026, 12, 1), DateTime.Today.AddDays(-7))]</InArgument>
       </Assign.Value>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </Assign>
-    <Assign sap:VirtualizedContainerService.HintSize="668,57" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign sap:VirtualizedContainerService.HintSize="668,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="s:DateTime">[dataFim]</OutArgument>
       </Assign.To>
@@ -296,7 +296,7 @@
       </Assign.Value>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
@@ -2011,7 +2011,7 @@
                                               <OutArgument x:TypeArguments="x:String">[caminhoPdf]</OutArgument>
                                             </Assign.To>
                                             <Assign.Value>
-                                              <InArgument x:TypeArguments="x:String">[Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf")]</InArgument>
+                                              <InArgument x:TypeArguments="x:String">[If(System.IO.File.Exists(System.IO.Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf")), System.IO.Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf"), If(System.IO.Directory.Exists(System.IO.Path.GetDirectoryName(pastaPdfs)), System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(pastaPdfs), docEnd &amp; "_*.pdf", System.IO.SearchOption.AllDirectories).FirstOrDefault(), System.IO.Path.Combine(pastaPdfs, docEnd &amp; "_" &amp; polEnd &amp; ".pdf")))]</InArgument>
                                             </Assign.Value>
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
