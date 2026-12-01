@@ -131,7 +131,7 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="BaixarPdfsEndossos" sap:VirtualizedContainerService.HintSize="1221,5543" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="BaixarPdfsEndossos" sap:VirtualizedContainerService.HintSize="1028,5543" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="downloadErro" />
       <Variable x:TypeArguments="x:Boolean" Name="downloadOk" />
@@ -213,6 +213,12 @@
             </sap:WorkflowViewStateService.ViewState>
           </Assign>
           <If Condition="[Not System.IO.Directory.Exists(in_PastaDestino)]" sap:VirtualizedContainerService.HintSize="632,370" sap2010:WorkflowViewState.IdRef="If_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
             <If.Then>
               <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_5">
                 <sap:WorkflowViewStateService.ViewState>
@@ -406,10 +412,6 @@
                                       </If.Then>
                                       <If.Else>
                                         <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,1026" sap2010:WorkflowViewState.IdRef="Sequence_18">
-                                          <Sequence.Variables>
-                                            <Variable x:TypeArguments="x:Boolean" Name="downloadOk" />
-                                            <Variable x:TypeArguments="x:String" Name="downloadErro" />
-                                          </Sequence.Variables>
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -418,7 +420,7 @@
                                           </sap:WorkflowViewStateService.ViewState>
                                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DownloadPolicyPDF - Invoke Workflow File (Libraries\Lib_Junto_API\DownloadPolicyPDF.xaml)" sap:VirtualizedContainerService.HintSize="452,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Libraries\Lib_Junto_API\DownloadPolicyPDF.xaml">
                                             <ui:InvokeWorkflowFile.Arguments>
-                                              <InArgument x:TypeArguments="x:String" x:Key="out_ErrorMessage">[downloadErro]</InArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="out_ErrorMessage">[out_ErrorMessage]</OutArgument>
                                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Success">[downloadOk]</OutArgument>
                                               <OutArgument x:TypeArguments="x:String" x:Key="out_LocalPath">[caminhoCompleto]</OutArgument>
                                               <InArgument x:TypeArguments="x:String" x:Key="in_FileName">[nomeArquivo]</InArgument>

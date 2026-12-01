@@ -134,7 +134,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CadastrarApolice" sap:VirtualizedContainerService.HintSize="1355,14834" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="CadastrarApolice" sap:VirtualizedContainerService.HintSize="1031,14854" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="nomePdf" />
       <Variable x:TypeArguments="x:String" Name="pastaPdfs" />
@@ -146,21 +146,21 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="724,14811" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="724,14831" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
-        <Sequence DisplayName="Tentar" sap:VirtualizedContainerService.HintSize="722,14495" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence DisplayName="Tentar" sap:VirtualizedContainerService.HintSize="722,14515" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Chrome Corretor On Line(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,14387" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Version="V2">
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Chrome Corretor On Line(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,14407" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Version="V2">
             <uix:NApplicationCard.Body>
               <ActivityAction x:TypeArguments="x:Object">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="686,14183" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="686,14203" sap2010:WorkflowViewState.IdRef="Sequence_2">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -180,7 +180,7 @@
                       </uix:TargetAnchorable>
                     </uix:NSelectItem.Target>
                   </uix:NSelectItem>
-                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT CLIENTE'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,318" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Text="[&quot;0&quot; + in_CnpjTomador.ToString.Trim]" Version="V5">
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ContinueOnError="False" DisplayName="Type Into 'INPUT CLIENTE'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,318" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Text="[&quot;0&quot; + in_CnpjTomador.ToString.Trim]" Version="V5">
                     <uix:NTypeInto.Target>
                       <uix:TargetAnchorable BrowserURL="jgs.corretor-online.com.br/fastBoot/menuFast.Aspx" DesignTimeRectangle="12, 245, 1306, 34" DesignTimeScaleFactor="1" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl tag='INPUT' type='search' /&gt;" FuzzySelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl tag='INPUT' type='search' class='select2-search__field' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="6f84fe1e-4574-42f1-b6da-aa13abf338aa" InformativeScreenshot="b259d505fdb368c23d7a3eebe0b82e53.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Corretor On Line' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
                         <uix:TargetAnchorable.PointOffset>
@@ -189,10 +189,7 @@
                       </uix:TargetAnchorable>
                     </uix:NTypeInto.Target>
                     <uix:NTypeInto.VerifyOptions>
-                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
-                        <uix:VerifyExecutionTypeIntoOptions.Retry>
-                          <InArgument x:TypeArguments="x:Boolean" />
-                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears" Retry="True">
                         <uix:VerifyExecutionTypeIntoOptions.Target>
                           <uix:TargetAnchorable BrowserURL="jgs.corretor-online.com.br/fastBoot/menuFast.Aspx" ContentHash="JsUo0iXEzkyIWRZQhVzWbw" DesignTimeRectangle="48, 416, 1314, 30" DesignTimeScaleFactor="1" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl aria-role='treeitem' tag='LI' /&gt;" FuzzySelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl aria-role='treeitem' tag='LI' type='' class='select2-results__option' aaname='R SOUSA COMERCIO DE MATERIAIS DE LIMPEZA LTDA - 054.103.839/0001-84' matching:aria-role='fuzzy' fuzzylevel:aria-role='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='R SOUSA COMERCIO DE MATERIAIS DE LIMPEZA LTDA - 054.103.839/0001-84' /&gt;" Guid="4a69f11c-7849-4f0c-8a28-15162b821aed" InformativeScreenshot="b18031404a7ad93964778a516625b6ae.jpg" Reference="t-2VCXfgGUWTPpvWKjOBMg/QoblNdenlUu7_Qqgev7QuQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Corretor On Line' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
                             <uix:TargetAnchorable.PointOffset>
@@ -257,10 +254,7 @@
                       </uix:TargetAnchorable>
                     </uix:NTypeInto.Target>
                     <uix:NTypeInto.VerifyOptions>
-                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
-                        <uix:VerifyExecutionTypeIntoOptions.Retry>
-                          <InArgument x:TypeArguments="x:Boolean" />
-                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears" Retry="True">
                         <uix:VerifyExecutionTypeIntoOptions.Timeout>
                           <InArgument x:TypeArguments="x:Double" />
                         </uix:VerifyExecutionTypeIntoOptions.Timeout>
@@ -504,11 +498,7 @@
                   </uix:NCheck>
                   <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Gravar'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Version="V5">
                     <uix:NClick.Target>
-                      <uix:TargetAnchorable BrowserURL="jgs.corretor-online.com.br/fastBoot/menuFast.Aspx" DesignTimeRectangle="956, 1008, 111, 38" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='BtGravar' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='BtGravar' tag='BUTTON' type='button' class='btn' aaname='Gravar' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='GRAVAR' /&gt;" Guid="5d2b6438-c2eb-41e6-b1d1-526c09f9176c" InformativeScreenshot="2a28c73383671d2230e7295bb7b83ed0.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Corretor On Line' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
-                        <uix:TargetAnchorable.PointOffset>
-                          <uix:PointOffset />
-                        </uix:TargetAnchorable.PointOffset>
-                      </uix:TargetAnchorable>
+                      <uix:TargetAnchorable BrowserURL="jgs.corretor-online.com.br/fastBoot/menuFast.Aspx" CVScreenId="db414681-d196-4dfd-a27f-6602bcb25ff5" CvTextArea="994, 1020, 59, 15" CvTextArgument="GRAVAR" CvType="Text" DesignTimeRectangle="956, 1008, 111, 38" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='BtGravar' tag='BUTTON' /&gt;" Guid="5d2b6438-c2eb-41e6-b1d1-526c09f9176c" InformativeScreenshot="71addb3e8007855b6b44940b5a43510d.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Corretor On Line' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
                     </uix:NClick.Target>
                   </uix:NClick>
                   <uix:NCheckState DisplayName="Check App State 'O cliente já tem uma ap…'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="652,680" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Version="V5">
@@ -571,7 +561,7 @@
                       </uix:TargetAnchorable>
                     </uix:NSelectItem.Target>
                   </uix:NSelectItem>
-                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ContinueOnError="True" DeselectAfter="True" DisplayName="Type Into 'Segurado'" EmptyFieldMode="[UiPath.UIAutomationNext.Enums.NEmptyFieldMode.None]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,298" sap2010:WorkflowViewState.IdRef="NTypeInto_11" InteractionMode="SameAsCard" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Text="[in_Segurado]" Version="V5">
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ContinueOnError="True" DeselectAfter="True" DisplayName="Type Into 'Segurado'" EmptyFieldMode="[UiPath.UIAutomationNext.Enums.NEmptyFieldMode.None]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,318" sap2010:WorkflowViewState.IdRef="NTypeInto_11" InteractionMode="SameAsCard" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Text="[in_Segurado]" Version="V5">
                     <uix:NTypeInto.Target>
                       <uix:TargetAnchorable BrowserURL="jgs.corretor-online.com.br/fastBoot/menuFast.Aspx" DesignTimeRectangle="649, 380, 724, 32" ElementType="DropDown" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl aria-role='combobox' tag='SPAN' type='' class='select2-selection select2-selection--single' aaname='' matching:aria-role='fuzzy' fuzzylevel:aria-role='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="a342f497-c47c-4580-b276-886c6d649936" InformativeScreenshot="e519bcd6d9c55e764c7ed9930b1762b5.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Corretor On Line' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                         <uix:TargetAnchorable.Anchors>
@@ -582,10 +572,13 @@
                       </uix:TargetAnchorable>
                     </uix:NTypeInto.Target>
                     <uix:NTypeInto.VerifyOptions>
-                      <uix:VerifyExecutionTypeIntoOptions ExpectedText="[in_Segurado]" Mode="Appears">
+                      <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
                         <uix:VerifyExecutionTypeIntoOptions.Retry>
                           <InArgument x:TypeArguments="x:Boolean" />
                         </uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <uix:VerifyExecutionTypeIntoOptions.Target>
+                          <uix:TargetAnchorable BrowserURL="jgs.corretor-online.com.br/fastBoot/menuFast.Aspx" ContentHash="lpGBxdkz0UyT-mqY5xfXDA" DesignTimeRectangle="649, 454, 722, 30" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl aria-role='treeitem' tag='LI' /&gt;" Guid="6ba2a393-8e7a-4b75-a6a0-44412e0d5166" InformativeScreenshot="5db9d80551562b32dd011497be069fd0.jpg" Reference="t-2VCXfgGUWTPpvWKjOBMg/eUhUqxS1bUuBcntoEzTZOA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Corretor On Line' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                        </uix:VerifyExecutionTypeIntoOptions.Target>
                         <uix:VerifyExecutionTypeIntoOptions.Timeout>
                           <InArgument x:TypeArguments="x:Double" />
                         </uix:VerifyExecutionTypeIntoOptions.Timeout>
@@ -614,7 +607,7 @@
                       </ui:Target>
                     </ui:Click.Target>
                   </ui:Click>
-                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.Double]" DisplayName="Type Into 'Endereço do local de ri…'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,246" sap2010:WorkflowViewState.IdRef="NTypeInto_13" InteractionMode="SameAsCard" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Text="[in_Segurado]" Version="V5">
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.Double]" ContinueOnError="True" DisplayName="Type Into 'Endereço do local de ri…'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,246" sap2010:WorkflowViewState.IdRef="NTypeInto_13" InteractionMode="SameAsCard" ScopeIdentifier="3a6c58ff-d4e1-4592-b140-cf7d5d63012d" Text="[in_Segurado]" Version="V5">
                     <uix:NTypeInto.Target>
                       <uix:TargetAnchorable BrowserURL="jgs.corretor-online.com.br/fastBoot/menuFast.Aspx" DesignTimeRectangle="349, 514, 724, 32" DesignTimeScaleFactor="1" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' /&gt;&lt;webctrl id='DocumentoIte_Endereco' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='ZonaInterna' tag='IFRAME' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='DocumentoIte_Endereco' tag='INPUT' type='text' class='form-control erro  ' aaname='Endereço do local de risco' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="21ab9565-00b3-41c0-bf52-8e7eb5c76da0" InformativeScreenshot="db3196275e43c498ea1518edee41df6f.jpg" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Corretor On Line' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                         <uix:TargetAnchorable.Anchors>

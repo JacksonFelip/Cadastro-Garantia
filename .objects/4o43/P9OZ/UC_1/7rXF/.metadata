@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Nenhum resultado encont…",
+  "Type": "Element",
+  "Id": "7rXFNDFqpkiGSQOsasLAeA",
+  "Reference": "t-2VCXfgGUWTPpvWKjOBMg/7rXFNDFqpkiGSQOsasLAeA",
+  "ParentRef": "t-2VCXfgGUWTPpvWKjOBMg/UC_1CEZaIUWndSR0gEJhog",
+  "Created": "2026-12-01T11:34:44.5368016Z",
+  "Updated": "2026-12-01T11:34:44.5368016Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

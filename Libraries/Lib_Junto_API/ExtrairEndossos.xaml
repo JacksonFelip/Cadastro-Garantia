@@ -1,0 +1,469 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ExtrairEndossosCancelamento" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_ListaEndossosProcessados" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_QtdIgnorados" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_QtdProcessados" Type="OutArgument(x:Int32)" />
+    <x:Property Name="in_PastaPdfs" Type="InArgument(x:String)" />
+    <x:Property Name="in_ListaEndossos" Type="InArgument(njl:JArray)" />
+    <x:Property Name="out_ErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="out_Success" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ExtrairEndossosCancelamento_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Web.Services.Description</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Web.Services.Description</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ExtrairEndossos" sap:VirtualizedContainerService.HintSize="1331,3865" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="VencPrimeiraParcela" />
+      <Variable x:TypeArguments="x:String" Name="QtdParcelas" />
+      <Variable x:TypeArguments="x:String" Name="ComissaoPerc" />
+      <Variable x:TypeArguments="x:String" Name="valorRestituicao" />
+      <Variable x:TypeArguments="x:String" Name="Mensagem" />
+      <Variable x:TypeArguments="x:String" Name="StatusProcessamento" />
+      <Variable x:TypeArguments="x:String" Name="CaminhoPdfLocal" />
+      <Variable x:TypeArguments="x:String" Name="DocumentUrl" />
+      <Variable x:TypeArguments="x:String" Name="ImportanciaSeguradaEndosso" />
+      <Variable x:TypeArguments="x:String" Name="TerminoVigencia" />
+      <Variable x:TypeArguments="x:String" Name="InicioVigencia" />
+      <Variable x:TypeArguments="x:String" Name="DataEmissaoEndosso" />
+      <Variable x:TypeArguments="x:String" Name="CnpjTomador" />
+      <Variable x:TypeArguments="x:String" Name="TipoEndossoDescricao" />
+      <Variable x:TypeArguments="x:Int32" Name="TipoEndossoId" />
+      <Variable x:TypeArguments="x:String" Name="PolicyNumberPai" />
+      <Variable x:TypeArguments="x:String" Name="DocumentNumberPai" />
+      <Variable x:TypeArguments="x:String" Name="PolicyNumberEndosso" />
+      <Variable x:TypeArguments="x:String" Name="DocumentNumberEndosso" />
+      <Variable x:TypeArguments="x:Int32" Name="tipoId" />
+      <Variable x:TypeArguments="x:String" Name="PremioEndosso" />
+      <Variable x:TypeArguments="x:String" Name="NomeTomador" />
+      <Variable x:TypeArguments="x:String" Name="TipoDocumentoQuiver" />
+      <Variable x:TypeArguments="x:String" Name="SubTipoDocumentoQuiver" />
+      <Variable x:TypeArguments="x:String" Name="NomeSegurado" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="560,3842" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Tentar" sap:VirtualizedContainerService.HintSize="558,2940" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[out_Success]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[out_ErrorMessage]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[""]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_14">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[out_QtdProcessados]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_15">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[out_QtdIgnorados]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <ui:BuildDataTable DataTable="[out_ListaEndossosProcessados]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="524,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;DocumentNumberEndosso&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;PolicyNumberEndosso&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;DocumentNumberPai&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;PolicyNumberPai&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;TipoEndossoId&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;TipoEndossoDescricao&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;CnpjTomador&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xD;&#xA;                  &lt;xs:simpleType&gt;&#xD;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xD;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xD;&#xA;                    &lt;/xs:restriction&gt;&#xD;&#xA;                  &lt;/xs:simpleType&gt;&#xD;&#xA;                &lt;/xs:element&gt;&#xD;&#xA;                &lt;xs:element name=&quot;NomeTomador&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xD;&#xA;                  &lt;xs:simpleType&gt;&#xD;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xD;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xD;&#xA;                    &lt;/xs:restriction&gt;&#xD;&#xA;                  &lt;/xs:simpleType&gt;&#xD;&#xA;                &lt;/xs:element&gt;&#xD;&#xA;                &lt;xs:element name=&quot;DataEmissaoEndosso&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xD;&#xA;                  &lt;xs:simpleType&gt;&#xD;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xD;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xD;&#xA;                    &lt;/xs:restriction&gt;&#xD;&#xA;                  &lt;/xs:simpleType&gt;&#xD;&#xA;                &lt;/xs:element&gt;&#xD;&#xA;                &lt;xs:element name=&quot;InicioVigencia&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;TerminoVigencia&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;PremioEndosso&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;ImportanciaSeguradaEndosso&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;DocumentUrl&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;CaminhoPdfLocal&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;StatusProcessamento&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Mensagem&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;TipoDocumentoQuiver&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;SubTipoDocumentoQuiver&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;NomeSegurado&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;ComissaoPerc&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;QtdParcelas&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;VencPrimeiraParcela&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
+          <If Condition="[(in_ListaEndossos Is Nothing OrElse in_ListaEndossos.Count = 0)]" sap:VirtualizedContainerService.HintSize="524,2560" sap2010:WorkflowViewState.IdRef="If_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,401" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[out_Success]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Assign_6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_ErrorMessage]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Nenhum endosso para processar"]</InArgument>
+                  </Assign.Value>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Assign>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,1997" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each item" sap:VirtualizedContainerService.HintSize="488,1889" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_ListaEndossos]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="njl:JToken">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="njl:JToken" Name="item" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,1758" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_16">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[tipoId]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[If(item("documentType") IsNot Nothing AndAlso item("documentType")("id") IsNot Nothing, 
+   CInt(item("documentType")("id").ToString), 0)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <If Condition="[tipoId = 8]" sap:VirtualizedContainerService.HintSize="452,1523" sap2010:WorkflowViewState.IdRef="If_6">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_17">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[out_QtdIgnorados]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[out_QtdIgnorados + 1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,1135" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:InvokeCode ContinueOnError="{x:Null}" Code="' === EXTRAÇÃO SEGURA DE ENDOSSO ===&#xA;valorRestituicao = &quot;0&quot;&#xA;&#xA;Try&#xA;    Dim endosso = TryCast(item, JObject)&#xA;    If endosso Is Nothing Then&#xA;        StatusProcessamento = &quot;Erro&quot;&#xA;        Mensagem = &quot;Item inválido&quot;&#xA;        Return&#xA;    End If&#xA;&#xA;    ' Tipo&#xA;    TipoEndossoId = tipoId&#xA;    TipoEndossoDescricao = If(endosso(&quot;documentType&quot;)?(&quot;description&quot;) Is Nothing, &quot;&quot;, endosso(&quot;documentType&quot;)(&quot;description&quot;).ToString())&#xA;&#xA;    ' Números&#xA;    DocumentNumberEndosso = If(endosso(&quot;documentNumber&quot;) Is Nothing, &quot;&quot;, endosso(&quot;documentNumber&quot;).ToString())&#xA;    PolicyNumberEndosso = If(endosso(&quot;policyNumber&quot;) Is Nothing, &quot;&quot;, endosso(&quot;policyNumber&quot;).ToString().Replace(&quot;-&quot;, &quot;&quot;))&#xA;    DocumentNumberPai = If(endosso(&quot;mainDocumentNumber&quot;) Is Nothing, &quot;&quot;, endosso(&quot;mainDocumentNumber&quot;).ToString())&#xA;    PolicyNumberPai = If(endosso(&quot;mainPolicyNumber&quot;) Is Nothing, &quot;&quot;, endosso(&quot;mainPolicyNumber&quot;).ToString().Replace(&quot;-&quot;, &quot;&quot;))&#xA;&#xA;    ' Tomador&#xA;    CnpjTomador = If(endosso(&quot;policyholderFederalId&quot;) Is Nothing, &quot;&quot;, endosso(&quot;policyholderFederalId&quot;).ToString())&#xA;    NomeTomador = If(endosso(&quot;policyholderName&quot;) Is Nothing, &quot;&quot;, endosso(&quot;policyholderName&quot;).ToString())&#xA;&#xA;    ' Datas (conversão inline)&#xA;    Dim dtTemp As DateTime&#xA;&#xA;    If endosso(&quot;emissionDate&quot;) IsNot Nothing AndAlso DateTime.TryParse(endosso(&quot;emissionDate&quot;).ToString(), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dtTemp) Then&#xA;        DataEmissaoEndosso = dtTemp.ToString(&quot;dd/MM/yyyy&quot;)&#xA;    Else&#xA;        DataEmissaoEndosso = &quot;&quot;&#xA;    End If&#xA;&#xA;    If endosso(&quot;durationStart&quot;) IsNot Nothing AndAlso DateTime.TryParse(endosso(&quot;durationStart&quot;).ToString(), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dtTemp) Then&#xA;        InicioVigencia = dtTemp.ToString(&quot;dd/MM/yyyy&quot;)&#xA;    Else&#xA;        InicioVigencia = &quot;&quot;&#xA;    End If&#xA;&#xA;    If endosso(&quot;durationEnd&quot;) IsNot Nothing AndAlso DateTime.TryParse(endosso(&quot;durationEnd&quot;).ToString(), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dtTemp) Then&#xA;        TerminoVigencia = dtTemp.ToString(&quot;dd/MM/yyyy&quot;)&#xA;    Else&#xA;        TerminoVigencia = &quot;&quot;&#xA;    End If&#xA;&#xA;    ' Valores&#xA;    PremioEndosso = If(endosso(&quot;premiumValue&quot;) IsNot Nothing, endosso(&quot;premiumValue&quot;).ToString(), &#xA;                     If(endosso(&quot;netPremiumValue&quot;) IsNot Nothing, endosso(&quot;netPremiumValue&quot;).ToString(), &quot;0&quot;))&#xA;    &#xA;    ImportanciaSeguradaEndosso = If(endosso(&quot;endorsementSecuredAmount&quot;) Is Nothing, &quot;0&quot;, endosso(&quot;endorsementSecuredAmount&quot;).ToString())&#xA;&#xA;    ' URL e caminho PDF&#xA;    DocumentUrl = If(endosso(&quot;documentUrl&quot;) Is Nothing, &quot;&quot;, endosso(&quot;documentUrl&quot;).ToString())&#xA;    &#xA;    CaminhoPdfLocal = &quot;&quot;&#xA;    If Not String.IsNullOrEmpty(in_PastaPdfs) AndAlso Not String.IsNullOrEmpty(DocumentUrl) Then&#xA;        CaminhoPdfLocal = System.IO.Path.Combine(in_PastaPdfs, DocumentNumberEndosso &amp; &quot;_&quot; &amp; PolicyNumberEndosso &amp; &quot;.pdf&quot;)&#xA;    End If&#xA;&#x9;&#xA;&#x9;If endosso(&quot;refunds&quot;) IsNot Nothing AndAlso endosso(&quot;refunds&quot;).Type = JTokenType.Object AndAlso endosso(&quot;refunds&quot;)(&quot;totalRefund&quot;) IsNot Nothing Then&#xA;&#x9;    valorRestituicao = endosso(&quot;refunds&quot;)(&quot;totalRefund&quot;).ToString()&#xA;&#x9;End If&#xA;&#xA;&#x9;NomeSegurado = If(endosso(&quot;insuredName&quot;) Is Nothing, &quot;&quot;, endosso(&quot;insuredName&quot;).ToString().Replace(&quot;;&quot;, &quot;,&quot;).Trim())&#xA;&#xA;ComissaoPerc = &quot;0&quot;&#xA;Dim brk = TryCast(endosso(&quot;insuranceBrokersPartner&quot;), JArray)&#xA;If brk IsNot Nothing AndAlso brk.Count &gt; 0 AndAlso brk(0)(&quot;commissionPercentage&quot;) IsNot Nothing Then&#xA;    ComissaoPerc = brk(0)(&quot;commissionPercentage&quot;).ToString()&#xA;End If&#xA;&#xA;QtdParcelas = &quot;0&quot;&#xA;VencPrimeiraParcela = &quot;&quot;&#xA;Dim parc = TryCast(endosso(&quot;installments&quot;), JArray)&#xA;If parc IsNot Nothing AndAlso parc.Count &gt; 0 Then&#xA;    If parc(0)(&quot;installment&quot;) IsNot Nothing AndAlso CInt(parc(0)(&quot;installment&quot;)) &gt; 0 Then&#xA;        QtdParcelas = parc.Count.ToString()&#xA;        Dim dtP As DateTime&#xA;        If parc(0)(&quot;dueDate&quot;) IsNot Nothing AndAlso DateTime.TryParse(parc(0)(&quot;dueDate&quot;).ToString(), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, dtP) Then&#xA;            VencPrimeiraParcela = dtP.ToString(&quot;dd/MM/yyyy&quot;)&#xA;        End If&#xA;    End If&#xA;End If&#xA;&#xA;If tipoId = 7 AndAlso valorRestituicao &lt;&gt; &quot;0&quot; AndAlso valorRestituicao &lt;&gt; &quot;&quot; Then&#xA;    PremioEndosso = &quot;-&quot; &amp; valorRestituicao&#xA;End If&#xA;&#xA;    StatusProcessamento = &quot;OK&quot;&#xA;    Mensagem = &quot;&quot;&#xA;&#xA;Catch ex As Exception&#xA;    StatusProcessamento = &quot;Erro&quot;&#xA;    Mensagem = ex.Message&#xA;End Try" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,403" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                                <ui:InvokeCode.Arguments>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="DocumentNumberEndosso">[DocumentNumberEndosso]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="PolicyNumberEndosso">[PolicyNumberEndosso]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="DocumentNumberPai">[DocumentNumberPai]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="PolicyNumberPai">[PolicyNumberPai]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:Int32" x:Key="TipoEndossoId">[TipoEndossoId]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="TipoEndossoDescricao">[TipoEndossoDescricao]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="CnpjTomador">[CnpjTomador]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="NomeTomador">[NomeTomador]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="DataEmissaoEndosso">[DataEmissaoEndosso]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="InicioVigencia">[InicioVigencia]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="TerminoVigencia">[TerminoVigencia]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="PremioEndosso">[PremioEndosso]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="ImportanciaSeguradaEndosso">[ImportanciaSeguradaEndosso]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="DocumentUrl">[DocumentUrl]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="CaminhoPdfLocal">[CaminhoPdfLocal]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="StatusProcessamento">[StatusProcessamento]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="Mensagem">[Mensagem]</OutArgument>
+                                  <InArgument x:TypeArguments="njl:JToken" x:Key="item">[item]</InArgument>
+                                  <InArgument x:TypeArguments="x:Int32" x:Key="tipoId">[tipoId]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_PastaPdfs">[in_PastaPdfs]</InArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="valorRestituicao">[valorRestituicao]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="NomeSegurado">[NomeSegurado]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="ComissaoPerc">[ComissaoPerc]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="QtdParcelas">[QtdParcelas]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="VencPrimeiraParcela">[VencPrimeiraParcela]</OutArgument>
+                                </ui:InvokeCode.Arguments>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:InvokeCode>
+                              <ui:InvokeCode ContinueOnError="{x:Null}" Code="' === MAPEAMENTO QUIVER ===&#xA;Dim premioNum As Double = 0&#xA;Double.TryParse(PremioEndosso.Replace(&quot;,&quot;, &quot;.&quot;), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, premioNum)&#xA;Dim restNum As Double = 0&#xA;Double.TryParse(valorRestituicao.Replace(&quot;,&quot;, &quot;.&quot;), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, restNum)&#xA;&#xA;If tipoId = 7 Then&#xA;    If restNum &gt; 0 Then&#xA;        TipoDocumentoQuiver = &quot;ENDOSSO Cancelamento Com Restituição&quot;&#xA;    Else&#xA;        TipoDocumentoQuiver = &quot;ENDOSSO Cancelamento Sem Restituição&quot;&#xA;    End If&#xA;ElseIf premioNum &gt; 0 Then&#xA;    TipoDocumentoQuiver = &quot;ENDOSSO de Cobrança&quot;&#xA;Else&#xA;    TipoDocumentoQuiver = &quot;ENDOSSO Sem Movimento de Prêmio&quot;&#xA;End If&#xA;&#xA;' Sub-tipo (igual/alinhado à API — ajuste os textos ao Quiver)&#xA;&#xA;SubTipoDocumentoQuiver = If(tipoId = 7, &quot;&quot;, TipoEndossoDescricao)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,403" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                                <ui:InvokeCode.Arguments>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="TipoDocumentoQuiver">[TipoDocumentoQuiver]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="SubTipoDocumentoQuiver">[SubTipoDocumentoQuiver]</OutArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="valorRestituicao">[valorRestituicao]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="PremioEndosso">[PremioEndosso]</InArgument>
+                                  <InArgument x:TypeArguments="x:Int32" x:Key="tipoId">[tipoId]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="TipoEndossoDescricao">[TipoEndossoDescricao]</InArgument>
+                                </ui:InvokeCode.Arguments>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:InvokeCode>
+                              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{CType(DocumentNumberEndosso, Object), CType(PolicyNumberEndosso, Object), CType(DocumentNumberPai, Object), CType(PolicyNumberPai, Object), CType(TipoEndossoId, Object), CType(TipoEndossoDescricao, Object), CType(CnpjTomador, Object), CType(NomeTomador, Object), CType(DataEmissaoEndosso, Object), CType(InicioVigencia, Object), CType(TerminoVigencia, Object), CType(PremioEndosso, Object), CType(ImportanciaSeguradaEndosso, Object), CType(DocumentUrl, Object), CType(CaminhoPdfLocal, Object), CType(StatusProcessamento, Object), CType(Mensagem, Object), CType(TipoDocumentoQuiver, Object), CType(SubTipoDocumentoQuiver, Object), CType(NomeSegurado, Object), CType(ComissaoPerc, Object), CType(QtdParcelas, Object), CType(VencPrimeiraParcela, Object)}]" DataTable="[out_ListaEndossosProcessados]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,221" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:AddDataRow>
+                              <Assign sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Assign_18">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[out_QtdProcessados]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[out_QtdProcessados + 1]</InArgument>
+                                </Assign.Value>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Assign>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <Assign sap:VirtualizedContainerService.HintSize="488,48" sap2010:WorkflowViewState.IdRef="Assign_11">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[out_Success]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Assign>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Capturar" sap:VirtualizedContainerService.HintSize="558,751" sap2010:WorkflowViewState.IdRef="Sequence_6">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_19">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[TipoDocumentoQuiver]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_20">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[SubTipoDocumentoQuiver]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_12">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[out_Success]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap:VirtualizedContainerService.HintSize="524,166" sap2010:WorkflowViewState.IdRef="Assign_13">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_ErrorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Por fim" sap:VirtualizedContainerService.HintSize="558,25" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>
