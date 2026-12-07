@@ -1,1 +1,26 @@
 Tipo;ChaveUnica;DocumentNumber;PolicyNumber;CnpjTomador;Status;DataProcessamento;MensagemErro;QtdTentativas
+Apolice;6915745;6915745;1207750270421;33.921.399/0001-00;Success;2026-12-02 08:22:20;;1
+Apolice;6920615;6920615;1207750270527;41.776.353/0001-65;Success;2026-12-02 13:38:45;;1
+Apolice;6920674;6920674;1207750270526;41.776.353/0001-65;Success;2026-12-02 13:43:43;;1
+Apolice;6919830;6919830;1207750270528;02.100.753/0001-02;Failed;2026-12-02 13:58:17;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva   [Destino]: Não foi possível encontrar o elemento de IU correspondente a este seletor: [1] <webctrl id='ZonaInterna' tag='IFRAME' />
+[2] <webctrl id='ZonaInterna' tag='IFRAME' />
+[3] <webctrl parentid='Premios_Box' tag='H2' />
+ A pesquisa falhou na tag de seletor: [1] <webctrl id='ZonaInterna' tag='IFRAME' />  As correspondências mais próximas encontradas são: [74%] <webctrl id='Janela' tag='IFRAME'/>
+[70%] <webctrl id='newsFrame' tag='IFRAME'/>
+[61%] <webctrl id='At21tV7sN0M8IJp7' tag='IFRAME'/>
+[50%] <webctrl id='' tag='IFRAME'/>
+[50%] <webctrl id='' tag='IFRAME'/>
+[50%] <webctrl id='' tag='IFRAME'/>
+[50%] <webctrl id='' tag='IFRAME'/>);1
+Apolice;6919830;6919830;1207750270528;02.100.753/0001-02;Success;2026-12-02 14:01:47;;1
+Apolice;6920266;6920266;1207750270531;04.431.290/0001-89;Success;2026-12-02 14:04:00;;1
+Apolice;6924006;6924006;1207750270621;54.103.839/0001-84;Success;2026-12-04 09:14:17;;1
+Apolice;6924189;6924189;1207750270698;07.073.042/0001-00;Success;2026-12-04 12:51:44;;1
+Apolice;6924288;6924288;1207750270697;07.073.042/0001-00;Success;2026-12-04 12:53:58;;1
+Endosso;6916416;6916416;1207750270540;14982996000192;Success;2026-12-04 15:42:58;;1
+Endosso;6924010;6924010;1207750270619;26263297000171;Success;2026-12-04 16:50:53;;1
+Endosso;6923731;6923731;1207750270627;10632566000190;Success;2026-12-04 16:53:21;;1
+Endosso;6924869;6924869;1207750270629;07073042000100;Success;2026-12-04 16:54:59;;1
+Apolice;6934336;6934336;1207750270874;07.073.042/0001-00;Success;2026-12-07 15:22:05;;1
+Apolice;6934449;6934449;1207750270872;61.605.893/0001-93;Success;2026-12-07 16:15:10;;1
+Apolice;6935763;6935763;1207750270890;30.818.523/0001-00;Success;2026-12-07 16:17:00;;1

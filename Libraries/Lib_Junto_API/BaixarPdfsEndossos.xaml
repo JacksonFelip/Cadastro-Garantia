@@ -131,7 +131,7 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="BaixarPdfsEndossos" sap:VirtualizedContainerService.HintSize="1028,5543" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="BaixarPdfsEndossos" sap:VirtualizedContainerService.HintSize="1278,5543" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="downloadErro" />
       <Variable x:TypeArguments="x:Boolean" Name="downloadOk" />
@@ -420,7 +420,7 @@
                                           </sap:WorkflowViewStateService.ViewState>
                                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DownloadPolicyPDF - Invoke Workflow File (Libraries\Lib_Junto_API\DownloadPolicyPDF.xaml)" sap:VirtualizedContainerService.HintSize="452,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Libraries\Lib_Junto_API\DownloadPolicyPDF.xaml">
                                             <ui:InvokeWorkflowFile.Arguments>
-                                              <OutArgument x:TypeArguments="x:String" x:Key="out_ErrorMessage">[out_ErrorMessage]</OutArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="out_ErrorMessage">[downloadErro]</OutArgument>
                                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Success">[downloadOk]</OutArgument>
                                               <OutArgument x:TypeArguments="x:String" x:Key="out_LocalPath">[caminhoCompleto]</OutArgument>
                                               <InArgument x:TypeArguments="x:String" x:Key="in_FileName">[nomeArquivo]</InArgument>

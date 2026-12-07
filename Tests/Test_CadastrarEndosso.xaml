@@ -115,7 +115,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Test_CadastrarEndosso" sap:VirtualizedContainerService.HintSize="1252,5599" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Test_CadastrarEndosso" sap:VirtualizedContainerService.HintSize="1301,5599" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="textoPdf" />
       <Variable x:TypeArguments="x:Boolean" Name="kitOk" />
@@ -129,7 +129,11 @@
       <Variable x:TypeArguments="x:String" Name="nomeSegEnd" />
       <Variable x:TypeArguments="x:String" Name="isEnd" />
       <Variable x:TypeArguments="x:String" Name="terminoEnd" />
-      <Variable x:TypeArguments="x:String" Default="[&quot;6904450&quot;]" Name="docAlvo" />
+      <Variable x:TypeArguments="x:String" Name="docAlvo">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;&quot;" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="x:String" Name="subTipoQuiver" />
       <Variable x:TypeArguments="x:String" Name="tipoDocQuiver" />
       <Variable x:TypeArguments="x:String" Name="premio" />

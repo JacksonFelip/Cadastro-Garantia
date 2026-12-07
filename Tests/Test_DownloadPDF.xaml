@@ -73,9 +73,10 @@
       <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Test_DownloadPDF" sap:VirtualizedContainerService.HintSize="1028,708" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Test_DownloadPDF" sap:VirtualizedContainerService.HintSize="1278,826" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="caminhoLocal" />
       <Variable x:TypeArguments="x:String" Name="baseUrl" />
@@ -126,16 +127,16 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:GetRobotAsset>
-    <Assign sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[documentUrl]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["https://ms-gateway.juntoseguros.com/gv/JMDigitalService/ApoliceDigital/DownloadApolice.ashx?filter=bogxp9vpWwYGMiEYBUvZ%2fmt%2fL9OZwB%2bznbw4pK%2bIBvqWmXNacPPdNpg73df%2fVJfz"]</InArgument>
+        <InArgument x:TypeArguments="x:String">["https://ms-gateway.juntoseguros.com/gv/JMDigitalService/ApoliceDigital/DownloadApolice.ashx?filter=AFDenpO%2b25Rfaay8kMgqY%2bm0X2gdijxQfszwmt2yp6nsLlEPgmrtObE0Hxdq6eDd"]</InArgument>
       </Assign.Value>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
