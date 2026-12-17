@@ -24,3 +24,53 @@ Endosso;6924869;6924869;1207750270629;07073042000100;Success;2026-12-04 16:54:59
 Apolice;6934336;6934336;1207750270874;07.073.042/0001-00;Success;2026-12-07 15:22:05;;1
 Apolice;6934449;6934449;1207750270872;61.605.893/0001-93;Success;2026-12-07 16:15:10;;1
 Apolice;6935763;6935763;1207750270890;30.818.523/0001-00;Success;2026-12-07 16:17:00;;1
+Apolice;6943385;6943385;1207750271144;41.776.353/0001-65;Success;2026-12-10 15:28:39;;1
+Endosso;6945951;6945951;1207750271111;03478057000199;Failed;2026-12-10 15:29:39;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva
+Endosso;6939147;6939147;1207750271126;33921399000100;Failed;2026-12-10 15:30:26;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva
+Apolice;6943408;6943408;1207750271241;10.632.566/0001-90;Failed;2026-12-14 13:03:51;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva   [Destino]: Não foi possível encontrar o elemento de IU correspondente a este seletor: [1] <webctrl id='ScanImagem' tag='IFRAME' />
+[2] <webctrl id='BtVoltar' tag='BUTTON' />
+ A pesquisa falhou na tag de seletor: [1] <webctrl id='ScanImagem' tag='IFRAME' />  As correspondências mais próximas encontradas são: [86%] <webctrl id='JanelaImagem' tag='IFRAME'/>
+[69%] <webctrl id='freshwidget-frame' tag='IFRAME'/>
+[68%] <webctrl id='Iframe1' tag='IFRAME'/>
+[68%] <webctrl id='Iframe2' tag='IFRAME'/>
+[64%] <webctrl id='ZonaInterna' tag='IFRAME'/>
+[64%] <webctrl id='ZonaInterna' tag='IFRAME'/>
+[62%] <webctrl id='IframePesquisa' tag='IFRAME'/>
+[62%] <webctrl id='iFrameResizer0' tag='IFRAME'/>
+[62%] <webctrl id='hF9XxSfcdGCdd3pQ' tag='IFRAME'/>
+[50%] <webctrl id='' tag='IFRAME'/>);1
+Apolice;6951670;6951670;1207750271244;33.921.399/0001-00;Success;2026-12-14 13:05:47;;1
+Apolice;6951562;6951562;1207750271370;43.059.576/0001-37;Failed;2026-12-14 13:08:06;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva   [Destino]: Não foi possível encontrar o elemento de IU correspondente a este seletor: [1] <webctrl id='ScanImagem' tag='IFRAME' />
+[2] <webctrl id='BtVoltar' tag='BUTTON' />
+ A pesquisa falhou na tag de seletor: [1] <webctrl id='ScanImagem' tag='IFRAME' />  As correspondências mais próximas encontradas são: [86%] <webctrl id='JanelaImagem' tag='IFRAME'/>
+[69%] <webctrl id='freshwidget-frame' tag='IFRAME'/>
+[68%] <webctrl id='Iframe1' tag='IFRAME'/>
+[68%] <webctrl id='Iframe2' tag='IFRAME'/>
+[64%] <webctrl id='ZonaInterna' tag='IFRAME'/>
+[64%] <webctrl id='ZonaInterna' tag='IFRAME'/>
+[62%] <webctrl id='IframePesquisa' tag='IFRAME'/>
+[62%] <webctrl id='iFrameResizer0' tag='IFRAME'/>
+[62%] <webctrl id='hF9XxSfcdGCdd3pQ' tag='IFRAME'/>
+[50%] <webctrl id='' tag='IFRAME'/>);1
+Endosso;6945951;6945951;1207750271111;03478057000199;Failed;2026-12-14 13:08:58;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva
+Endosso;6939147;6939147;1207750271126;33921399000100;Failed;2026-12-14 13:09:45;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva
+Apolice;6943408;6943408;1207750271241;10.632.566/0001-90;Success;2026-12-14 16:31:50;;1
+Apolice;6951562;6951562;1207750271370;43.059.576/0001-37;Success;2026-12-14 16:35:07;;1
+Endosso;6945951;6945951;1207750271111;03478057000199;Success;2026-12-14 16:39:27;;1
+Endosso;6939147;6939147;1207750271126;33921399000100;Success;2026-12-14 16:41:42;;1
+Apolice;6960548;6960548;1207750271460;51.974.187/0001-65;Success;2026-12-15 08:32:16;;1
+Apolice;6948889;6948889;1207750271510;07.073.042/0001-00;Success;2026-12-15 16:41:15;;1
+Apolice;6962668;6962668;1207750271501;38.028.373/0001-43;Success;2026-12-15 16:43:11;;1
+Apolice;6963670;6963670;1207750271541;10.141.734/0001-44;Success;2026-12-15 16:45:38;;1
+Endosso;6951822;6951822;1207750271476;14698658000123;Failed;2026-12-15 16:46:31;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva
+Endosso;6960307;6960307;1207750271481;07073042000100;Failed;2026-12-15 16:47:18;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva
+Endosso;6960428;6960428;1207750271515;03478057000199;Failed;2026-12-15 16:48:05;Não foi possível encontrar o elemento da interface de utilizador (IU) para esta ação.  Possíveis soluções:  •  Certifique-se de que a aplicação está aberta e de que o elemento da IU é visível no ecrã na altura da execução  •  Edite o Destino da atividade da IU e utilize a Validação para depurar o problema.   •  Se for necessário, volte a indicar o elemento, uma vez que as respetivas propriedades podem ter mudado  •  Utilize a atividade "Check state" para verificar o estado da aplicação antes de executar a ação  •  Aumente o valor "Delay before" para dar tempo à aplicação de ser composta na totalidade e tornar-se responsiva
+Apolice;6964811;6964811;1207750271611;54.103.839/0001-84;Success;2026-12-16 14:06:56;;1
+Endosso;6951822;6951822;1207750271476;14698658000123;Success;2026-12-16 14:18:01;;1
+Endosso;6960307;6960307;1207750271481;07073042000100;Success;2026-12-16 14:28:44;;1
+Endosso;6960428;6960428;1207750271515;03478057000199;Success;2026-12-16 14:31:25;;1
+Endosso;6955312;6955312;1207750271612;22924203000107;Success;2026-12-16 14:41:41;;1
+Apolice;6968963;6968963;1207750271662;10.251.429/0001-05;Success;2026-12-17 12:53:44;;1
+Apolice;6968022;6968022;1207750271721;41.776.353/0001-65;Success;2026-12-17 12:55:31;;1
+Apolice;6968907;6968907;1207750271728;21.544.918/0001-71;Success;2026-12-17 12:57:19;;1
+Endosso;6934628;6934628;1207750271745;04994596000143;Success;2026-12-17 12:59:46;;1
